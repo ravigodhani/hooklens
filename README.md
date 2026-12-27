@@ -22,7 +22,7 @@ Capture incoming webhooks in real time over WebSockets, inspect formatted JSON p
 - **Any-Method Capture** — Accepts `POST`, `GET`, `PUT`, `PATCH`, `DELETE`, `HEAD`, and `OPTIONS`, capturing the exact raw body, parsed JSON, headers, query params, IP, content type, size, and timestamp.
 - **Live WebSocket Streaming** — Requests appear instantly in the feed with smooth entry animations powered by Socket.io.
 - **Zero-Config Persistence** — Stored locally in SQLite (`./data/hooklens.db`) using `better-sqlite3` with WAL mode.
-- **High-Craft Dark Inspector** — Collapsible, syntax-highlighted JSON tree viewer with Raw toggle, copyable Headers & Query Params tables, **Copy as cURL**, **Export JSON**, search & HTTP method filters, and `↑` / `↓` keyboard navigation.
+- **High-Craft Dark Inspector** — Collapsible, syntax-highlighted JSON tree viewer with Raw toggle, copyable Headers & Query Params tables, **Copy as cURL**, **Export JSON**, search & HTTP method filters, `/` keyboard shortcut to focus search, and `↑` / `↓` keyboard navigation.
 - **Built-in Request Replay** — Edit method, headers, target URL, and JSON body, then forward requests via native `fetch` with latency (`ms`), status badge, response headers, and formatted response body.
 - **Modular Test Templates** — Dynamically loads mock payloads from `/templates` (ships with **Razorpay**, **Stripe**, and **GitHub**).
 

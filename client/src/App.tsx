@@ -68,6 +68,7 @@ export default function App() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<InspectorTab>('body');
   const [searchQuery, setSearchQuery] = useState('');
+  const  searchInputRef = useRef<HTMLInputElement | null>(null);
   const [methodFilter, setMethodFilter] = useState('ALL');
   const [templates, setTemplates] = useState<WebhookTemplate[]>([]);
   const [loadingRequests, setLoadingRequests] = useState(true);
@@ -231,6 +232,20 @@ export default function App() {
       ) {
         return;
       }
+      if (
+        event.key === '/' &&
+        !event.ctrlKey &&
+        !event.metaKey &&
+        !event.altKey
+      ) {
+        const searchInput = searchInputRef.current;
+
+        if (searchInput && searchInput.offsetParent !== null) {
+          event.preventDefault();
+          searchInput.focus();
+          return;
+        }
+      }
 
       if (requests.length === 0) return;
       if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
@@ -360,6 +375,9 @@ export default function App() {
             requests={requests}
             selectedId={selectedId}
             searchQuery={searchQuery}
+            searchInputRef={(element) => {
+             searchInputRef.current = element;
+            }}
             methodFilter={methodFilter}
             recentArrivalId={recentArrivalId}
             loading={loadingRequests}
