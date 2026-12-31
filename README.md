@@ -48,6 +48,29 @@ curl -X POST "http://localhost:4000/hook/<your-session-id>" \
   -d '{"event": "order.created", "orderId": "ord_12345"}'
 ```
 
+## Run with Docker Compose
+
+With Docker and Docker Compose installed, use the repository's production build:
+
+```bash
+docker compose up --build -d --wait
+```
+
+Open **http://127.0.0.1:4000**. The frontend, API, and WebSocket server all use the same port. If port 4000 is already taken, run `HOOKLENS_PORT=8080 docker compose up --build -d --wait` instead and open port 8080.
+
+The container runs as a non-root user and stores SQLite files in the named `hooklens-data` volume. `docker compose down` stops the app without deleting captured requests; use `docker compose down -v` only if you intend to erase the data.
+
+HookLens is intended for local development, not public hosting. Compose publishes only to loopback. Do not expose the port publicly: captured requests can contain sensitive headers and payloads, and the app has no authentication.
+
+To smoke-test the built UI, health endpoint, templates, and webhook capture, run the following on a development-only stack (it creates a synthetic test session). The second invocation verifies that the request survives a stop and recreate:
+
+```bash
+session=$(docker compose exec -T hooklens node --input-type=module - < scripts/smoke-production.mjs)
+docker compose down
+docker compose up -d --wait
+docker compose exec -T hooklens node --input-type=module - http://127.0.0.1:4000 "$session" < scripts/smoke-production.mjs
+```
+
 ## Available Scripts
 
 | Command | Description |
