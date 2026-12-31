@@ -1,0 +1,11 @@
+services:
+  hooklens:
+    build: .
+    init: true
+    ports:
+      - "127.0.0.1:${HOOKLENS_PORT:-4000}:4000"
+    volumes:
+      - hooklens-data:/app/data
+
+volumes:
+  hooklens-data:
